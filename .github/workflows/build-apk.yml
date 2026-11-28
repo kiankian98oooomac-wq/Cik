@@ -44,4 +44,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: AzadChat-apk
-          path: '**/build/outputs/apk/debug/*.apk'.apk'
+          path: '**/build/outputs/apk/debug/*.apk'
