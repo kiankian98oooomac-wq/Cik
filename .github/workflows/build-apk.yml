@@ -10,6 +10,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Extract zip files (if any)
+        run: |
+          find . -maxdepth 2 -type f -name '*.zip' -not -path './.git/*' | while read -r z; do
+            echo "Extracting $z"
+            unzip -o -q "$z" -d "$(dirname "$z")/_extracted_$(basename "$z" .zip)"
+          done
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -22,7 +29,7 @@ jobs:
       - name: Find Android project folder
         id: find
         run: |
-          F=$(find . -type f \( -name settings.gradle -o -name settings.gradle.kts \) -not -path '*/.*' -not -path '*/node_modules/*' | awk '{print length($0) " " $0}' | sort -n | head -1 | cut -d' ' -f2-)
+          F=$(find . -type f \( -name settings.gradle -o -name settings.gradle.kts \) -not -path './.git/*' -not -path '*/node_modules/*' | awk '{print length($0) " " $0}' | sort -n | head -1 | cut -d' ' -f2-)
           if [ -z "$F" ]; then
             echo "settings.gradle not found anywhere in the repo"; ls -R | head -50; exit 1
           fi
@@ -37,4 +44,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: AzadChat-apk
-          path: '**/build/outputs/apk/debug/*.apk'
+          path: '**/build/outputs/apk/debug/*.apk'.apk'
